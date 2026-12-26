@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Smart Attendance{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bronze: {
+              950: "#120d0a",
+              900: "#1d1510",
+              800: "#2e2118",
+              500: "#c88d46",
+              300: "#ebd0a7",
+            }
+          },
+          keyframes: {
+            floatSlow: {
+              "0%, 100%": { transform: "translateY(0px)" },
+              "50%": { transform: "translateY(-8px)" },
+            },
+            pulseGlow: {
+              "0%, 100%": { boxShadow: "0 0 0 0 rgba(200,141,70,0.35)" },
+              "50%": { boxShadow: "0 0 28px 6px rgba(200,141,70,0.18)" },
+            }
+          },
+          animation: {
+            floatSlow: "floatSlow 6s ease-in-out infinite",
+            pulseGlow: "pulseGlow 3s ease-in-out infinite",
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-bronze-950 text-bronze-300 relative overflow-x-hidden selection:bg-bronze-500 selection:text-bronze-950">
+  <!-- Animated Ambient Orbs -->
+  <div class="pointer-events-none fixed -top-24 -left-24 h-80 w-80 rounded-full bg-bronze-500/20 blur-3xl animate-floatSlow"></div>
+  <div class="pointer-events-none fixed bottom-0 right-0 h-96 w-96 rounded-full bg-amber-700/15 blur-3xl"></div>
+
+  {% block content %}{% endblock %}
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: "#17251F", // Main dark background
+              900: "#22342A",
+              800: "#344B3A", // Cards / Surface[cite: 6]
+              600: "#65745A", // Borders / Muted[cite: 6]
+              400: "#A6A078", // Secondary accent[cite: 6]
+              300: "#D6C99A", // Primary accent[cite: 6]
+              100: "#F1EBDD", // Light text[cite: 6]
+            }
+          },
+          keyframes: {
+            floatSlow: {
+              "0%, 100%": { transform: "translateY(0px)" },
+              "50%": { transform: "translateY(-10px)" },
+            },
+            pulseGlow: {
+              "0%, 100%": { boxShadow: "0 0 0 0 rgba(214,201,154,0.22)" },
+              "50%": { boxShadow: "0 0 28px 6px rgba(166,160,120,0.16)" },
+            }
+          },
+          animation: {
+            floatSlow: "floatSlow 6s ease-in-out infinite",
+            pulseGlow: "pulseGlow 3.5s ease-in-out infinite",
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-forest-950 text-forest-100 relative overflow-x-hidden selection:bg-forest-300 selection:text-forest-950">
+  <!-- Ambient Glow Orbs -->
+  <div class="pointer-events-none fixed -top-24 -left-24 h-80 w-80 rounded-full bg-forest-600/25 blur-3xl animate-floatSlow"></div>
+  <div class="pointer-events-none fixed bottom-0 right-0 h-96 w-96 rounded-full bg-forest-400/15 blur-3xl"></div>
+<style>
+  body { background-color: #17251F !important; color: #F1EBDD !important; }
+  .bg-forest-950 { background-color: #17251F !important; }
+  .bg-forest-900\/80 { background-color: rgba(23, 37, 31, 0.85) !important; }
+  .bg-forest-800\/65 { background-color: rgba(52, 75, 58, 0.65) !important; }
+  .border-forest-600\/50 { border-color: rgba(101, 116, 90, 0.55) !important; }
+  .text-forest-300 { color: #D6C99A !important; }
+  .from-forest-300 { --tw-gradient-from: #D6C99A !important; }
+  .to-forest-400 { --tw-gradient-to: #A6A078 !important; }
+</style>
+ 
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

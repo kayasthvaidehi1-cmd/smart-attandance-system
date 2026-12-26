@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard · Smart Attendance{% endblock %}
+
+{% block content %}
+<div class="relative z-10 min-h-screen">
+  <!-- Top Bar -->
+  <nav class="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-forest-900/80 backdrop-blur-xl border-b border-forest-600/40">
+    <div class="flex items-center gap-3">
+      <span class="h-3 w-3 rounded-full bg-forest-300 animate-ping"></span>
+      <span class="font-extrabold text-forest-100 tracking-wide">Admin Console</span>
+      <span class="hidden sm:inline text-sm text-forest-300/80">· {{ name }}</span>
+    </div>
+    <button onclick="logout()"
+      class="px-4 py-2 rounded-xl text-sm font-semibold border border-forest-400/50 text-forest-100 hover:bg-forest-800 transition">
+      Logout
+    </button>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+    <!-- 1. Create Smart Session & OTP -->
+    <section class="rounded-3xl bg-forest-800/65 backdrop-blur-xl border border-forest-600/50 p-6 shadow-2xl animate-pulseGlow">
+      <h2 class="text-xl font-bold text-forest-100 mb-4">Create Smart Session</h2>
+      <form onsubmit="createSession(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+        <input type="text" id="subjectInput" placeholder="Subject (e.g. Python, MongoDB)" required
+          class="sm:col-span-6 rounded-xl bg-forest-950/80 border border-forest-600/50 px-4 py-3 text-forest-100 placeholder-forest-400/60 focus:outline-none focus:border-forest-300" />
+        <input type="number" id="ttlInput" value="5" min="1" max="120"
+          class="sm:col-span-2 rounded-xl bg-forest-950/80 border border-forest-600/50 px-4 py-3 text-forest-100 focus:outline-none focus:border-forest-300" />
+        <button type="submit"
+          class="sm:col-span-4 rounded-xl py-3 font-bold text-forest-950 bg-gradient-to-r from-forest-300 to-forest-400 hover:brightness-110 transition">
+          Generate OTP
+        </button>
+      </form>
+      <div id="otpBox" class="hidden mt-4 rounded-2xl bg-forest-950/80 border border-forest-400/50 p-4 text-forest-300"></div>
+    </section>
+
+    <!-- 2. Recent Sessions & Live Report -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <section class="rounded-3xl bg-forest-800/65 backdrop-blur-xl border border-forest-600/50 p-6 shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-bold text-forest-100">Recent Sessions</h2>
+          <button onclick="loadAdminSessions()" class="text-xs px-3 py-1 rounded-lg border border-forest-400/50 text-forest-300 hover:bg-forest-600/30">
+            Refresh
+          </button>
+        </div>
+        <div id="sessionsList" class="divide-y divide-forest-600/30 text-sm text-forest-100">Loading...</div>
+      </section>
+
+      <section class="rounded-3xl bg-forest-800/65 backdrop-blur-xl border border-forest-600/50 p-6 shadow-xl">
+        <h2 class="text-lg font-bold text-forest-100 mb-3">Live Attendance Report</h2>
+        <div id="reportBox" class="text-sm text-forest-300/80">Select a session to inspect present students.</div>
+      </section>
+    </div>
+
+    <!-- 3. Manual Attendance Entry (CRUD - Create) -->
+    <section class="rounded-3xl bg-forest-800/65 backdrop-blur-xl border border-forest-600/50 p-6 shadow-xl">
+      <h2 class="text-lg font-bold text-forest-100 mb-3">Manual Attendance Entry (Create)</h2>
+      <form onsubmit="adminAddAttendance(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <select id="manualSessionSelect" required
+          class="rounded-xl bg-forest-950/80 border border-forest-600/50 px-3 py-2.5 text-forest-100 focus:outline-none focus:border-forest-300"></select>
+        <select id="manualStudentSelect" required
+          class="rounded-xl bg-forest-950/80 border border-forest-600/50 px-3 py-2.5 text-forest-100 focus:outline-none focus:border-forest-300"></select>
+        <select id="manualStatus"
+          class="rounded-xl bg-forest-950/80 border border-forest-600/50 px-3 py-2.5 text-forest-100 focus:outline-none focus:border-forest-300">
+          <option value="present">present</option>
+          <option value="absent">absent</option>
+        </select>
+        <button type="submit"
+          class="rounded-xl py-2.5 font-bold text-forest-950 bg-gradient-to-r from-forest-300 to-forest-400 hover:brightness-110 transition">
+          Add Record
+        </button>
+      </form>
+    </section>
+
+    <!-- 4. Students Directory (CRUD - Read / Edit / Delete) -->
+    <section class="rounded-3xl bg-forest-800/65 backdrop-blur-xl border border-forest-600/50 p-6 shadow-xl">
+      <h2 class="text-lg font-bold text-forest-100 mb-3">Students Directory (Edit / Delete)</h2>
+      <div id="studentsList" class="divide-y divide-forest-600/30 text-sm text-forest-100">Loading...</div>
+    </section>
+  </main>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof loadAdminSessions === "function") loadAdminSessions();
+  });
+</script>
+{% endblock %}
